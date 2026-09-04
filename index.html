@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ronin Digital — NYC Lead Systems</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500,600,700,800" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04101f;--fg:#e8eef5;--text:#e8eef5;--text-muted:#9fb2c6;
+  --accent:#4fb0e8;--accent-br:#5bc6ff;--surface:#0e2440;--surface-2:#13294a;
+  --line:#7ba8ce24;--metal:#4f86b8;--success:#4fd8a0;--chrome:#c6d2ce;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  backdrop-filter:blur(16px);background:rgba(4,16,31,0.7);
+  border-bottom:1px solid var(--line);
+}
+nav .logo{font-weight:700;font-size:1.1rem;letter-spacing:-.3px;}
+nav .logo em{font-style:normal;color:var(--accent)}
+nav .links{display:flex;gap:.25rem}
+nav .links a{
+  text-decoration:none;color:var(--text-muted);font-size:.85rem;
+  padding:.4rem .8rem;border-radius:6px;transition:all .15s;
+}
+nav .links a:hover{background:var(--surface);color:var(--text)}
+nav .cta{
+  background:var(--accent);color:var(--bg);text-decoration:none;
+  padding:.5rem 1.2rem;border-radius:100px;font-size:.8rem;font-weight:600;
+  transition:all .2s;
+}
+nav .cta:hover{background:var(--accent-br);transform:scale(1.02)}
+
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 2.5rem 3rem;max-width:1200px;margin:0 auto;
+}
+.hero-eyebrow{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:2px;
+  color:var(--text-muted);margin-bottom:.5rem;
+}
+.hero h1{
+  font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;
+  letter-spacing:-1.5px;line-height:1;margin-bottom:.5rem;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--text-muted);
+  max-width:600px;line-height:1.5;margin-bottom:2.5rem;
+}
+
+/* === BUBBLE GRID (dirtverse-style floating card reveal) === */
+.bubble-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:1rem;max-width:1100px;
+}
+
+.bubble{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:1.5rem;cursor:pointer;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  opacity:0;transform:translateY(30px) scale(.95);
+  will-change:transform,opacity;
+}
+.bubble.appear{opacity:1;transform:translateY(0) scale(1)}
+.bubble:hover{
+  border-color:var(--accent);transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(79,176,232,.08);
+}
+.bubble:active{transform:scale(.98)}
+
+.bubble .b-label{
+  font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-muted);margin-bottom:.3rem;
+}
+.bubble .b-title{
+  font-size:1.4rem;font-weight:700;letter-spacing:-.5px;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:.2rem;
+}
+.bubble .b-title .cost{
+  font-size:.85rem;color:var(--success);font-weight:600;
+  transition:all .3s;
+}
+.bubble .b-sub{
+  font-size:.85rem;color:var(--text-muted);line-height:1.4;
+}
+.bubble .b-expand{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,opacity .3s ease,margin .3s ease;
+  opacity:0;margin-top:0;
+}
+.bubble.open .b-expand{
+  max-height:250px;opacity:1;margin-top:1rem;
+}
+.bubble.open .cost{color:var(--accent)}
+.bubble .expand-icon{display:inline-block;transition:transform .3s ease;}
+.bubble.open .expand-icon{transform:rotate(45deg)}
+
+.bubble .b-expand p{
+  font-size:.85rem;line-height:1.6;color:var(--text-muted);margin-bottom:.6rem;
+}
+.bubble .b-expand .save{
+  display:inline-block;background:rgba(79,208,160,.15);color:var(--success);
+  padding:.25rem .8rem;border-radius:100px;font-size:.75rem;font-weight:600;
+}
+
+/* Stagger delays */
+.bubble:nth-child(1){transition-delay:.05s}
+.bubble:nth-child(2){transition-delay:.15s}
+.bubble:nth-child(3){transition-delay:.25s}
+.bubble:nth-child(4){transition-delay:.35s}
+.bubble:nth-child(5){transition-delay:.45s}
+.bubble:nth-child(6){transition-delay:.55s}
+
+/* Footer */
+footer{
+  text-align:center;padding:2rem;font-size:.8rem;color:var(--text-muted);
+  border-top:1px solid var(--line);
+}
+footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:768px){
+  .bubble-grid{grid-template-columns:1fr}
+  nav{padding:.8rem 1.2rem}
+  nav .links{display:none}
+  .hero{padding:5rem 1.2rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">RONIN<em>DIGITAL</em></div>
+  <div class="links"><a href="#">About</a><a href="#">Services</a><a href="#">Work</a><a href="#">Contact</a></div>
+  <a href="tel:3476809647" class="cta">(347) 680-9647</a>
+</nav>
+
+<section class="hero" id="hero">
+  <div>
+    <p class="hero-eyebrow">NYC · Lead Systems</p>
+    <h1>Leads leak. We <em>plug the holes.</em></h1>
+    <p class="sub">Ronin answers missed calls, follows up in seconds, and books consultations for small law firms. One clean system.</p>
+  </div>
+
+  <div class="bubble-grid" id="bubbleGrid">
+    <div class="bubble" onclick="toggleBubble(this)">
+      <div class="b-label">Leak #1</div>
+      <div class="b-title">Missed Calls <span class="cost">$120k <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">Every unanswered call walks.</div>
+      <div class="b-expand"><p>They call. Nobody answers. They call the next firm. AI receptionist 24/7 — books consultations, not voicemail.</p><span class="save">Recover $120k/yr</span></div>
+    </div>
+    <div class="bubble" onclick="toggleBubble(this)">
+      <div class="b-label">Leak #2</div>
+      <div class="b-title">Slow Follow-up <span class="cost">$74k <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">Forms sit. Leads cool.</div>
+      <div class="b-expand"><p>Response time is the #1 conversion factor. We respond in seconds — texts, emails, callbacks, fully automated.</p><span class="save">Recover $74k/yr</span></div>
+    </div>
+    <div class="bubble" onclick="toggleBubble(this)">
+      <div class="b-label">Leak #3</div>
+      <div class="b-title">No Pipeline Owner <span class="cost">$52k <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">Leads bounce between tools.</div>
+      <div class="b-expand"><p>Website, email, CRM, phone — no single system owns the pipeline. We build one that tracks everything from hello to booked.</p><span class="save">Recover $52k/yr</span></div>
+    </div>
+    <div class="bubble" onclick="toggleBubble(this)">
+      <div class="b-label">Leak #4</div>
+      <div class="b-title">No Review Loop <span class="cost">$38k <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">Happy clients stay quiet.</div>
+      <div class="b-expand"><p>Every 5-star review earns $2k+ in future revenue. We automate the ask — text, email, or QR — so every client becomes a testimonial.</p><span class="save">Recover $38k/yr</span></div>
+    </div>
+    <div class="bubble" onclick="toggleBubble(this)">
+      <div class="b-label">Leak #5</div>
+      <div class="b-title">Ad Waste <span class="cost">$45k <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">Ads on a leaky pipeline.</div>
+      <div class="b-expand"><p>If your pipeline leaks, every ad dollar pours out. Fix the system first — then ads become rocket fuel, not a leaky bucket.</p><span class="save">Recover $45k/yr</span></div>
+    </div>
+    <div class="bubble" onclick="toggleBubble(this)" style="background:var(--surface-2);border-color:var(--accent)">
+      <div class="b-label">Total</div>
+      <div class="b-title" style="color:var(--text)">$329k/yr <span class="cost" style="color:var(--accent)">leaking <span class="expand-icon">+</span></span></div>
+      <div class="b-sub">What you leave on the table.</div>
+      <div class="b-expand"><p>Real numbers from real firms. Average firm loses $329k/yr from these five leaks. Most fix the first two and recover 60% inside 90 days.</p><span class="save" style="color:var(--accent);background:rgba(79,176,232,.15)">Get your free audit</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ronin Digital · NYC · <a href="tel:3476809647">(347) 680-9647</a> · <a href="mailto:hello@ronindigitalagency.com">hello@ronindigitalagency.com</a></p>
+</footer>
+
+<script>
+// Scroll-reveal
+(function(){
+  const bubbles = document.querySelectorAll('.bubble');
+  const check = () => {
+    const hero = document.getElementById('hero');
+    const rect = hero.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = 1 - (rect.bottom / vh);
+    if(progress > 0){
+      bubbles.forEach((b,i) => {
+        const showAt = Math.min(Math.max((progress - .1 - i*.08) / .3, 0), 1);
+        if(showAt > 0) b.classList.add('appear');
+      });
+    }
+  };
+  window.addEventListener('scroll', check, {passive:true});
+  window.addEventListener('resize', check, {passive:true});
+  check();
+})();
+
+function toggleBubble(el){
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.bubble.open').forEach(b => { if(b !== el) b.classList.remove('open'); });
+  wasOpen ? el.classList.remove('open') : el.classList.add('open');
+}
+</script>
+</body>
+</html>
